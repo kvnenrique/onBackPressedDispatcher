@@ -31,6 +31,8 @@ public class SecondaryActivity extends AppCompatActivity {
             return insets;
         });
 
+        this.onBackPressedDispatcher = getOnBackPressedDispatcher();
+
         this.backButton = findViewById(R.id.backButton);
         this.backButton.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -43,11 +45,13 @@ public class SecondaryActivity extends AppCompatActivity {
             @Override
             public void handleOnBackPressed() {
                 Toast.makeText(context, "Pressing back on SecondaryActivity", Toast.LENGTH_SHORT).show();
-//                try {
-//                    Thread.sleep(500);
-//                }  catch (InterruptedException e) {
-//                    throw new RuntimeException(e);
-//                }
+                setEnabled(false);
+                try {
+                    Thread.sleep(500);
+                }  catch (InterruptedException e) {
+                    throw new RuntimeException(e);
+                }
+                onBackPressedDispatcher.onBackPressed();
             }
         });
     }
